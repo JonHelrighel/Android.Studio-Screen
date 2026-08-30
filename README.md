@@ -32,9 +32,9 @@ para os scripts PHP (em `api/`), que por sua vez leem e gravam num banco
 
 ## Status / pontos de atenção herdados dos repositórios originais
 
-- O arquivo `conexao.php` original (do repositório da API) tinha a senha do
+- Eu removi o arquivo `conexao.php` original (do repositório da API) porque tinha a senha do
   banco de dados em texto puro e público no GitHub. Ela **foi removida** desta
-  cópia — veja o aviso de segurança em [`api/README.md`](api/README.md).
+  cópia, veja o aviso de segurança em [`api/README.md`](api/README.md).
 - O app aponta para `http://10.0.2.2/...`, que só funciona no **emulador**
   Android (é o alias para `localhost` da máquina host). Para rodar em celular
   físico é preciso trocar pelo IP/domínio real da API.
