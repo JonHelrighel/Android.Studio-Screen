@@ -1,46 +1,30 @@
-Here, we basicaly have an Android screen that connects to a database, created so we can learn how to use PHP and Java in the Programming 3 course.
-
-
 # CtrlPeca
 
-Sistema de cadastro e consulta de peças de computador, desenvolvido como
-trabalho acadêmico. O projeto é dividido em duas partes, que antes viviam em
-repositórios separados (`CtrlPecaApi` e `CtrlPecaApp`) e agora estão reunidas
-neste único repositório:
+Aplicativo Android que cadastra e lista peças de computador. Os dados ficam em um banco MySQL, e o aplicativo conversa com ele por uma API em PHP. Foi feito na disciplina de Programação 3, no IFSC.
+
+## Como funciona
 
 ```
-CtrlPeca/
-├── api/    → Back-end em PHP + MySQL (recebe e serve os dados das peças)
-└── app/    → Aplicativo Android (Java) que consome a API
+aplicativo Android (Java)  ->  API (PHP)  ->  banco MySQL
 ```
 
-## Como as duas partes se conversam
+O aplicativo envia e recebe dados em JSON, com a biblioteca Volley. Na tela de cadastro, ele busca os tipos de peça no banco, e o usuário preenche nome, marca, modelo e as medidas que fazem sentido para aquela peça. Outra tela lista o que já foi cadastrado.
 
-O app Android (em `app/`) faz requisições HTTP com a biblioteca **Volley**
-para os scripts PHP (em `api/`), que por sua vez leem e gravam num banco
-**MySQL**. Resumo do fluxo:
+## Como rodar
 
-1. App monta um JSON (ex: nome, marca, modelo da peça) e envia via POST.
-2. O script PHP correspondente (`api/php/*.php`) recebe, valida, executa a
-   query no MySQL e devolve uma resposta em JSON.
-3. O app lê a resposta e atualiza a tela (lista de peças, tipos de peça etc.).
+1. Crie o banco e suba a API ([instruções](api/README.md)).
+2. Abra a pasta `app` no Android Studio e rode no emulador ([instruções](app/README.md)).
 
-## Onde começar
+O aplicativo está configurado para o emulador. No celular, é preciso trocar o endereço da API.
 
-- Para mexer no back-end / banco de dados → veja [`api/README.md`](api/README.md)
-- Para mexer no aplicativo Android → veja [`app/README.md`](app/README.md)
+## Arquivos
 
-## Status / pontos de atenção herdados dos repositórios originais
+```
+api/php/        programas da API
+api/database/   tabelas em SQL e modelo do banco (MySQL Workbench)
+app/            projeto do Android Studio
+```
 
-- Eu removi o arquivo `conexao.php` original (do repositório da API) porque tinha a senha do
-  banco de dados em texto puro e público no GitHub. Ela **foi removida** desta
-  cópia, veja o aviso de segurança em [`api/README.md`](api/README.md).
-- O app aponta para `http://10.0.2.2/...`, que só funciona no **emulador**
-  Android (é o alias para `localhost` da máquina host). Para rodar em celular
-  físico é preciso trocar pelo IP/domínio real da API.
-- Havia uma pasta duplicada (`Control_Api_Emiliano/`) com uma versão mais
-  antiga dos mesmos scripts PHP, apontando para um MySQL local
-  (`127.0.0.1`/`root`/`aluno`). Ela foi descartada nesta reorganização — o
-  código válido é o que estava em `tp-php/` (versão mais nova, com banco na
-  nuvem). Os dumps SQL e o modelo do MySQL Workbench dessa pasta foram
-  mantidos em `api/database/`.
+## Autor
+
+João Emiliano Helrighel Freitas ([@JonHelrighel](https://github.com/JonHelrighel))

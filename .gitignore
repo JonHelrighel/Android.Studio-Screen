@@ -1,0 +1,16 @@
+# Senha do banco
+conexao.php
+
+# Android Studio
+.gradle/
+.idea/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.iml
+*.apk
+
+.DS_Store
+Thumbs.db
