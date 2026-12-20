@@ -1,6 +1,6 @@
-# CtrlPeca
+# Android Studio Screen
 
-Aplicativo Android que cadastra e lista peças de computador. Os dados ficam em um banco MySQL, e o aplicativo conversa com ele por uma API em PHP. Foi feito na disciplina de Programação 3, no IFSC.
+Telas de um aplicativo Android, feitas no Android Studio, para cadastrar e listar peças de computador. O aplicativo se chama CtrlPeca. Os dados ficam em um banco MySQL, e o aplicativo conversa com ele por uma API em PHP. Foi feito na disciplina de Programação 3, no IFSC.
 
 ## Como funciona
 
